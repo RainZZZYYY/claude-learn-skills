@@ -19,6 +19,7 @@ Claude Code 技能包 —— 串联**任务管理 → 交互学习 → 笔记沉
 | **learn** | `/learn` 主动调用 | 交互式学习：按知识点分阶段推进（概念→实例→测试），用户控制节奏 |
 | **add-task** | 对话关键词（"添加任务""我要学"等） | 将一句话描述转为结构化任务条目，自动判断归属并插入任务清单 |
 | **obsidian-note** | `/obsidian-note` 主动调用 | 将对话内容沉淀为 Obsidian 笔记（项目日记 + 永久知识笔记） |
+| **push-skills** | `/push-skills` 主动调用 | 检测技能目录变更，自动更新 README 并推送到 GitHub |
 
 ### 协作关系
 
@@ -27,9 +28,12 @@ session（会话管理）
   ├─ 开始时：读取任务清单，设定目标
   ├─ 进行中：learn（推进任务）、add-task（补充新任务）
   └─ 结束时：obsidian-note（沉淀笔记）、更新任务状态
+
+push-skills（代码同步）
+  └─ 随时：检测技能变更 → 同步 README → 推送到 GitHub
 ```
 
-四个技能围绕同一个 Obsidian 知识库工作，共享任务清单、笔记目录和链接体系。
+五个技能围绕同一个 Obsidian 知识库工作，共享任务清单、笔记目录和链接体系。
 
 ## 目录结构
 
@@ -45,6 +49,8 @@ session（会话管理）
 │   ├── SKILL.md
 │   └── references/
 │       └── classification-guide.md
+├── push-skills/       # 技能推送
+│   └── SKILL.md
 ├── README.md
 └── LICENSE
 ```
